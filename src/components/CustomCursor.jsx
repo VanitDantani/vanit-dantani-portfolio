@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { Moon } from "lucide-react";
 
 export default function CustomCursor() {
   const [isMounted, setIsMounted] = useState(false);
@@ -34,8 +33,8 @@ export default function CustomCursor() {
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-screen hidden md:block w-[14px] h-[14px] rounded-full"
         style={{
-          x: mouseX,
-          y: mouseY,
+          x: cursorX,
+          y: cursorY,
           translateX: "-50%",
           translateY: "-50%",
           background: "radial-gradient(circle at 35% 35%, #ffffff 0%, #fdfbd3 40%, #e0ded0 80%, #a3a182 100%)",

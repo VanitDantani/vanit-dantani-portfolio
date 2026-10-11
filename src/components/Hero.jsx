@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { ArrowDown } from 'lucide-react';
 
 const phrases = [
   'software systems.',
