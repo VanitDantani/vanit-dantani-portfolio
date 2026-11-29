@@ -1,108 +1,118 @@
 import { useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function Background() {
-  const [starLayers, setStarLayers] = useState({ layer1: [], layer2: [], layer3: [] });
-  const { scrollY } = useScroll();
-  
-  // Parallax transforms: As user scrolls down, scrollY increases. 
-  // We map scrollY to positive 'y' values so the stars literally move DOWN the screen.
-  const y1 = useTransform(scrollY, [0, 5000], [0, 400]);  // Back layer (moves slow)
-  const y2 = useTransform(scrollY, [0, 5000], [0, 800]);  // Middle layer (moves medium)
-  const y3 = useTransform(scrollY, [0, 5000], [0, 1500]); // Front layer (moves fast)
+  const [isTouchDevice, setIsTouchDevice] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+  });
+
+  // Motion values for smooth hardware-accelerated spotlight
+  const mouseX = useMotionValue(-1000);
+  const mouseY = useMotionValue(-1000);
+
+  const springConfig = { damping: 28, stiffness: 140, mass: 0.5 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
-    // Helper function to generate stars
-    const generateStars = (count, sizeRange) => {
-      return Array.from({ length: count }).map(() => ({
-        id: Math.random().toString(36).substring(7),
-        // Spread stars vertically from -50% to 200% so we don't run out of stars when they move down
-        top: Math.random() * 250 - 50 + "%", 
-        left: Math.random() * 100 + "%",
-        size: Math.random() * sizeRange[0] + sizeRange[1] + "px",
-        animationDelay: Math.random() * 4 + "s",
-        animationDuration: Math.random() * 2 + 3 + "s", // 3 to 5 seconds per cycle
-      }));
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia("(pointer: coarse)");
+    const handleMediaChange = (e) => setIsTouchDevice(e.matches);
+    mediaQuery.addEventListener("change", handleMediaChange);
+
+    if (isTouchDevice) {
+      return () => mediaQuery.removeEventListener("change", handleMediaChange);
+    }
+
+    const handleMouseMove = (e) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
     };
 
-    // Generate 3 distinct layers of stars for a realistic 3D depth effect
-    setStarLayers({
-      layer1: generateStars(200, [0.5, 0.5]), // Tiny distant stars
-      layer2: generateStars(120, [1, 1.5]),    // Medium stars
-      layer3: generateStars(80, [1.5, 2.5])   // Large close stars
-    });
-  }, []);
-
-  // Reusable component to render a layer
-  const renderLayer = (stars) => (
-    <>
-      {stars.map((star) => (
-        <span
-          key={star.id}
-          className="absolute rounded-full bg-white animate-twinkle"
-          onAnimationIteration={(e) => {
-            // Instantly move the star to a new position while it is at opacity 0 (end of animation cycle)
-            e.target.style.top = Math.random() * 250 - 50 + "%";
-            e.target.style.left = Math.random() * 100 + "%";
-          }}
-          style={{
-            top: star.top,
-            left: star.left,
-            width: star.size,
-            height: star.size,
-            animationDelay: star.animationDelay,
-            animationDuration: star.animationDuration,
-            boxShadow: "0 0 4px 1px rgba(255, 255, 255, 0.4)" // Soft glow
-          }}
-        />
-      ))}
-    </>
-  );
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => {
+      mediaQuery.removeEventListener("change", handleMediaChange);
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [mouseX, mouseY, isTouchDevice]);
 
   return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none -z-50 bg-faang-bg transition-colors duration-500">
-      
-      {/* 1. Base Background */}
-      <div className="absolute inset-0 bg-faang-bg transition-colors duration-500"></div>
+    <div className="fixed inset-0 overflow-hidden pointer-events-none -z-50 bg-[#05050A] select-none" aria-hidden="true">
+      {/* 1. Dark Obsidian Base Layer */}
+      <div className="absolute inset-0 bg-[#05050A]" />
 
-      {/* 1.5. Light Mode Specific Background (Mesh Gradient + Grid) */}
-      <div className="absolute inset-0 opacity-0 transition-opacity duration-700 light-bg-layer bg-[#f8fafc]">
-        {/* Beautiful Mesh Gradient (Highly Visible) */}
-        <div className="absolute inset-0 opacity-80">
-          <div className="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-r from-blue-200 to-cyan-100 blur-[100px] animate-pulse" style={{ animationDuration: '8s' }}></div>
-          <div className="absolute bottom-[-20%] right-[-10%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-r from-purple-200 to-pink-100 blur-[120px] animate-pulse" style={{ animationDuration: '10s', animationDelay: '2s' }}></div>
-          <div className="absolute top-[20%] left-[40%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-r from-emerald-100 to-teal-100 blur-[90px] animate-pulse" style={{ animationDuration: '12s', animationDelay: '1s' }}></div>
-        </div>
-        
-        {/* Crisp Dotted Grid Overlay */}
-        <div 
-          className="absolute inset-0 opacity-30"
+      {/* 2. Architectural Dot Grid Overlay */}
+      <div
+        className="absolute inset-0 opacity-60 bg-[radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"
+      />
+
+      {/* Subtle Perspective Cyber Grid lines in the distance */}
+      <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] [background-size:96px_96px]" />
+
+      {/* 3. Slow-moving Ambient Aurora 1: Deep Indigo behind Hero & Top */}
+      <motion.div
+        className="absolute -top-[10%] left-[15%] w-[45vw] min-w-[320px] max-w-[700px] h-[45vw] min-h-[320px] max-h-[700px] rounded-full bg-[#3B82F6] opacity-[0.12] blur-[100px] md:blur-[140px]"
+        animate={{
+          x: [0, 40, -30, 0],
+          y: [0, 50, 20, 0],
+          scale: [1, 1.1, 0.95, 1],
+        }}
+        transition={{
+          duration: 22,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* 4. Slow-moving Ambient Aurora 2: Electric Violet behind Projects & Mid Section */}
+      <motion.div
+        className="absolute top-[45%] right-[10%] w-[50vw] min-w-[340px] max-w-[750px] h-[50vw] min-h-[340px] max-h-[750px] rounded-full bg-[#8B5CF6] opacity-[0.11] blur-[110px] md:blur-[150px]"
+        animate={{
+          x: [0, -50, 30, 0],
+          y: [0, -40, 30, 0],
+          scale: [1, 1.12, 0.98, 1],
+        }}
+        transition={{
+          duration: 26,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Auxiliary Soft Accent Glow for Depth at Footer */}
+      <motion.div
+        className="absolute -bottom-[10%] left-[30%] w-[40vw] min-w-[280px] max-w-[600px] h-[30vw] min-h-[220px] rounded-full bg-[#3B82F6] opacity-[0.08] blur-[120px]"
+        animate={{
+          scale: [1, 1.15, 1],
+          opacity: [0.06, 0.1, 0.06],
+        }}
+        transition={{
+          duration: 18,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* 5. Smooth Hardware-Accelerated Mouse Spotlight Glow (Desktop Only) */}
+      {!isTouchDevice && (
+        <motion.div
+          className="hidden md:block fixed top-0 left-0 w-[650px] h-[650px] rounded-full pointer-events-none -z-40"
           style={{
-            backgroundImage: `radial-gradient(#94a3b8 1.5px, transparent 1.5px)`,
-            backgroundSize: '24px 24px'
+            x: smoothX,
+            y: smoothY,
+            translateX: "-50%",
+            translateY: "-50%",
+            background:
+              "radial-gradient(circle closest-side, rgba(59, 130, 246, 0.10), rgba(139, 92, 246, 0.05), transparent 80%)",
           }}
-        ></div>
-      </div>
+        />
+      )}
 
-      {/* 2. Parallax Star Layers (Moving DOWN on scroll) */}
-      
-      {/* Back Layer (Slowest) */}
-      <motion.div className="absolute inset-0 star-layer transition-opacity duration-500" style={{ y: y1 }}>
-        {renderLayer(starLayers.layer1)}
-      </motion.div>
-
-      {/* Middle Layer */}
-      <motion.div className="absolute inset-0 star-layer transition-opacity duration-500" style={{ y: y2 }}>
-        {renderLayer(starLayers.layer2)}
-      </motion.div>
-
-      {/* Front Layer (Fastest) */}
-      <motion.div className="absolute inset-0 star-layer transition-opacity duration-500" style={{ y: y3 }}>
-        {renderLayer(starLayers.layer3)}
-      </motion.div>
-
-      {/* 3. Soft overlay gradient so text remains ultra-clear at the bottom */}
-      <div className="absolute inset-x-0 bottom-0 h-[30vh] bg-gradient-to-t from-faang-bg to-transparent z-20 pointer-events-none transition-colors duration-500"></div>
+      {/* Top & Bottom Soft Vignette for pristine contrast */}
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#05050A] to-transparent opacity-80" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#05050A] to-transparent opacity-90" />
     </div>
   );
 }

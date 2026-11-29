@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
-import 'lenis/dist/lenis.css'; // Add lenis css if needed, though usually not strictly required
+import 'lenis/dist/lenis.css';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -16,11 +16,16 @@ import CustomCursor from './components/CustomCursor';
 
 function App() {
   useEffect(() => {
+    // Check if user prefers reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    // Cinematic smooth scrolling via Lenis
     const lenis = new Lenis({
-      duration: 1.5, // Slow down scroll for a more cinematic feel
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smooth: true,
-      mouseMultiplier: 1.2,
+      smoothWheel: true,
+      wheelMultiplier: 1.1,
     });
     
     window.lenis = lenis;
@@ -30,19 +35,21 @@ function App() {
       requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    const rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
+      window.lenis = null;
     };
   }, []);
 
   return (
-    <div className="relative min-h-screen text-faang-text font-sans selection:bg-faang-accent selection:text-white overflow-x-hidden w-full">
+    <div className="relative min-h-screen bg-[#05050A] text-[#F1F5F9] font-sans selection:bg-blue-600 selection:text-white overflow-x-hidden w-full">
       <CustomCursor />
       <Background />
       <Navbar />
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10 w-full overflow-x-hidden">
         <Hero />
         <About />
         <Education />
@@ -56,6 +63,4 @@ function App() {
   );
 }
 
-export default App; // Added a simple change to trigger a push
-
-// Minor update
+export default App;

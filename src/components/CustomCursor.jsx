@@ -2,44 +2,57 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function CustomCursor() {
-  const [isMounted, setIsMounted] = useState(false);
+  const [isPointerReady, setIsPointerReady] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(pointer: fine)").matches && !("ontouchstart" in window);
+  });
   
   // Motion values for exact mouse position
-  const mouseX = useMotionValue(-1000);
-  const mouseY = useMotionValue(-1000);
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
 
-  // Smooth spring physics for the trailing aura effect
-  const springConfig = { damping: 25, stiffness: 120, mass: 0.5 };
+  // Smooth spring physics for fluid movement
+  const springConfig = { damping: 25, stiffness: 200, mass: 0.3 };
   const cursorX = useSpring(mouseX, springConfig);
   const cursorY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
-    setIsMounted(true);
+    if (typeof window === "undefined") return;
+
+    const mediaQuery = window.matchMedia("(pointer: fine)");
+    const handleMediaChange = (e) => setIsPointerReady(e.matches);
+    mediaQuery.addEventListener("change", handleMediaChange);
+
+    if (!isPointerReady) {
+      return () => mediaQuery.removeEventListener("change", handleMediaChange);
+    }
 
     const handleMouseMove = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => {
+      mediaQuery.removeEventListener("change", handleMediaChange);
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [mouseX, mouseY, isPointerReady]);
 
-  if (!isMounted) return null;
+  if (!isPointerReady) return null;
 
   return (
     <>
-      {/* Small exact glowing moon on the cursor */}
+      {/* Sleek Blue-Violet Glowing Dot */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-screen hidden md:block w-[14px] h-[14px] rounded-full"
+        className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block w-3 h-3 rounded-full bg-blue-400 shadow-[0_0_12px_rgba(59,130,246,0.9)]"
         style={{
           x: cursorX,
           y: cursorY,
           translateX: "-50%",
           translateY: "-50%",
-          background: "radial-gradient(circle at 35% 35%, #ffffff 0%, #fdfbd3 40%, #e0ded0 80%, #a3a182 100%)",
-          boxShadow: "0 0 15px 4px rgba(255, 255, 255, 0.6), inset -2px -2px 4px rgba(0,0,0,0.3)",
         }}
+        aria-hidden="true"
       />
     </>
   );
