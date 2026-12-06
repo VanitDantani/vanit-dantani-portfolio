@@ -4,21 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('portfolio-theme') === 'night') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     
     <!-- Primary SEO Meta Tags -->
     <title>Vanit Dantani | Aspiring AI & Full-Stack Engineer</title>
     <meta name="title" content="Vanit Dantani | Aspiring AI & Full-Stack Engineer" />
-    <meta name="description" content="Portfolio of Vanit Dantani, an aspiring AI Engineer and Computer Engineering student at GTU. Specializing in high-performance web systems, RAG document intelligence, and applied machine learning." />
-    <meta name="keywords" content="Vanit Dantani, AI Engineer, Full Stack Developer, GTU, React, Node.js, Python, Machine Learning, RAG, LangChain, Portfolio, Ahmedabad" />
+    <meta name="description" content="Portfolio of Vanit Dantani, an aspiring AI Engineer and Computer Engineering student at GTU. Specializing in scalable web applications and applied machine learning." />
+    <meta name="keywords" content="Vanit Dantani, AI Engineer, Full Stack Developer, GTU, React, Node.js, Python, Machine Learning, Portfolio, Ahmedabad" />
     <meta name="author" content="Vanit Dantani" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#05050A" />
+    <meta name="theme-color" content="#F6F3EB" />
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vanitdantani.netlify.app/" />
     <meta property="og:title" content="Vanit Dantani | Aspiring AI & Full-Stack Engineer" />
-    <meta property="og:description" content="Building scalable software systems & intelligent applications. Explore projects including GTU Coach, Smart Scholarship Management, and DocsMind RAG Assistant." />
+    <meta property="og:description" content="Building scalable software systems & intelligent applications. Explore projects including GTU Coach and Smart Scholarship Management System." />
     <meta property="og:image" content="/profile.jpg" />
     <meta property="og:site_name" content="Vanit Dantani Portfolio" />
 
@@ -26,15 +35,15 @@
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://vanitdantani.netlify.app/" />
     <meta property="twitter:title" content="Vanit Dantani | Aspiring AI & Full-Stack Engineer" />
-    <meta property="twitter:description" content="Building scalable software systems & intelligent applications. Explore projects including GTU Coach, Smart Scholarship Management, and DocsMind RAG Assistant." />
+    <meta property="twitter:description" content="Building scalable software systems & intelligent applications. Explore projects including GTU Coach and Smart Scholarship Management System." />
     <meta property="twitter:image" content="/profile.jpg" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[#05050A] text-[#F1F5F9] antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+  <body class="antialiased overflow-x-hidden">
     <div id="root" class="overflow-x-hidden w-full"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

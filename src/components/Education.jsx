@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { GraduationCap, Award, Calendar, BookOpen } from 'lucide-react';
+import { GraduationCap, Award, Calendar } from 'lucide-react';
 
 const educationData = [
   {
@@ -7,104 +7,109 @@ const educationData = [
     institution: 'Government Engineering College Modasa, GTU',
     duration: 'July 2025 – July 2028',
     status: 'In Progress',
-    statusColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-    description: 'Specializing in computer systems, algorithms, distributed systems, and modern artificial intelligence architectures. Applying theoretical principles directly to production applications and AI projects.',
-    highlights: ['Algorithms & Data Structures', 'Artificial Intelligence', 'Operating Systems', 'Database Engineering']
+    statusStyle: 'bg-[var(--badge-lime-bg)] text-[var(--text-primary)] border-[var(--badge-lime-border)]',
+    topAccent: 'bg-[var(--accent-lime)]',
+    description:
+      'Pursuing undergraduate engineering in Computer Engineering with a focus on algorithms, software architecture, databases, and applied artificial intelligence.',
   },
   {
     title: 'Diploma in Computer Engineering',
     institution: 'Government Polytechnic Gandhinagar, GTU',
     duration: 'September 2022 – June 2025',
     status: 'CGPA: 8.44',
-    statusColor: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
-    description: 'Graduated with high distinction. Built core competencies in object-oriented programming, software engineering, relational database management, and full-stack web application development.',
-    highlights: ['Graduated with 8.44 CGPA', 'Web Technologies & PHP/MySQL', 'Core Java & OOP Concepts', 'Full-Stack Project Capstone']
-  }
+    statusStyle: 'bg-[var(--badge-blue-bg)] text-[var(--text-primary)] border-[var(--badge-blue-border)]',
+    topAccent: 'bg-[var(--accent-blue)]',
+    description:
+      'Graduated with strong academic standing. Built foundational expertise in object-oriented programming, relational databases, and full-stack web application development.',
+  },
+  {
+    title: '10th Standard (SSC)',
+    institution: 'Mani-Prabhu High School',
+    duration: 'May 2022',
+    status: '71%',
+    statusStyle: 'bg-[var(--badge-coral-bg)] text-[var(--text-primary)] border-[var(--badge-coral-border)]',
+    topAccent: 'bg-[var(--accent-coral)]',
+    description:
+      'Completed secondary education with a solid foundation in mathematics, science, and early analytical problem solving.',
+  },
 ];
 
 export default function Education() {
   return (
     <section id="education" className="section-padding bg-transparent">
       <div className="max-w-4xl mx-auto">
-        
+
         {/* Section Header */}
-        <div className="text-center mb-14 md:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono uppercase tracking-wider mb-3">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center mb-10 sm:mb-14 md:mb-16"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-primary)] text-[var(--accent-olive)] text-xs font-mono uppercase tracking-wider mb-3">
             <GraduationCap size={12} />
             <span>Academic Milestones</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-white">
-            Education Timeline
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-[var(--text-primary)]">
+            Education
           </h2>
-          <p className="text-sm sm:text-base text-slate-400 mt-3 max-w-xl mx-auto">
-            Higher technical credentials forming the bedrock of my software and AI engineering capabilities.
+          <p className="text-sm sm:text-base text-[var(--text-muted)] mt-3 max-w-xl mx-auto">
+            Academic journey shaping my engineering foundation and analytical problem-solving approach.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Timeline Container */}
-        <div className="relative pl-6 sm:pl-8 border-l border-blue-500/30 space-y-10 sm:space-y-12">
+        {/* Pixel-Aligned Architectural Timeline */}
+        <div className="relative space-y-6 sm:space-y-8">
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-[7px] sm:left-[9px] top-3 bottom-3 w-[1.5px] bg-[var(--border-primary)] origin-top"
+          />
+
           {educationData.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="relative group"
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="relative pl-7 sm:pl-11 group"
             >
               {/* Timeline Indicator Node */}
-              <div className="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-[#05050A] border-2 border-blue-400 shadow-[0_0_12px_rgba(59,130,246,0.6)] group-hover:scale-125 group-hover:border-violet-400 group-hover:bg-blue-500 transition-all duration-300" />
+              <div className="absolute left-0 top-6 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[var(--bg-surface)] border-2 border-[var(--accent-olive)] group-hover:scale-115 group-hover:border-[var(--accent-coral)] group-hover:bg-[var(--accent-lime)] transition-all duration-200 z-10" />
 
-              {/* Education Bento Card */}
-              <div className="bento-card p-6 sm:p-8 bg-[#0B0C16] border border-white/[0.08] hover:border-blue-500/40 shadow-xl relative overflow-hidden group/card">
-                {/* Hover Ambient Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-violet-600/5 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-                <div className="relative z-10">
-                  {/* Top Header Row with Badges */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              {/* Education Card */}
+              <div className="bento-card">
+                <div className={`h-1.5 w-full opacity-85 ${item.topAccent}`} />
+                <div className="p-4 sm:p-7">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3.5">
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-white font-display group-hover/card:text-blue-400 transition-colors">
+                      <h3 className="text-lg sm:text-2xl font-bold text-[var(--text-primary)] font-display group-hover:text-[var(--accent-olive)] transition-colors">
                         {item.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-slate-300 mt-0.5 font-sans">
+                      <p className="text-xs sm:text-base text-[var(--text-muted)] mt-1 font-sans">
                         {item.institution}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">
-                        <Calendar size={12} className="text-slate-400" />
+                    <div className="flex flex-wrap items-center gap-2 self-start shrink-0">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-primary)] text-[var(--text-primary)] font-mono text-[11px] sm:text-xs">
+                        <Calendar size={12} className="text-[var(--accent-olive)]" />
                         {item.duration}
                       </span>
-                      <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg border font-mono text-xs font-semibold ${item.statusColor}`}>
+                      <span className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-lg border font-mono text-[11px] sm:text-xs font-semibold ${item.statusStyle}`}>
                         <Award size={12} />
                         {item.status}
                       </span>
                     </div>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-slate-300 text-sm leading-relaxed mb-5 font-normal">
+                  <p className="text-[var(--text-secondary)] text-xs sm:text-sm leading-relaxed font-normal">
                     {item.description}
                   </p>
-
-                  {/* Highlights / Key Coursework */}
-                  <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
-                      <BookOpen size={11} className="text-blue-400" />
-                      Key Focus:
-                    </span>
-                    {item.highlights.map((h, i) => (
-                      <span
-                        key={i}
-                        className="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.06] text-xs font-mono text-slate-300"
-                      >
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-
                 </div>
               </div>
             </motion.div>

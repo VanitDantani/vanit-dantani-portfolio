@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, FileDown, ArrowUpRight } from 'lucide-react';
+import { Menu, X, FileDown, ArrowUpRight, Sun, Moon } from 'lucide-react';
 
 const navItems = [
   { name: 'About', href: '#about' },
@@ -14,25 +14,42 @@ const navItems = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [activeSection, setActiveSection] = useState('');
+  const [isNightMode, setIsNightMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return localStorage.getItem('portfolio-theme') === 'night';
+  });
 
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.remove('light');
-    } else {
-      document.documentElement.classList.add('light');
+    document.documentElement.classList.toggle('dark', isNightMode);
+    localStorage.setItem('portfolio-theme', isNightMode ? 'night' : 'day');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isNightMode ? '#161814' : '#F6F3EB');
     }
-  }, [isDarkMode]);
+  }, [isNightMode]);
 
   useEffect(() => {
     const handleScrollEvent = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 24);
+
+      const scrollPos = window.scrollY + 140;
+      let current = '';
+      for (const item of navItems) {
+        const id = item.href.replace('#', '');
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
     };
+
     window.addEventListener('scroll', handleScrollEvent, { passive: true });
+    handleScrollEvent();
     return () => window.removeEventListener('scroll', handleScrollEvent);
   }, []);
 
-  // Prevent background scroll when mobile drawer is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -51,173 +68,284 @@ export default function Navbar() {
     const element = document.getElementById(targetId);
     if (element) {
       if (window.lenis) {
-        window.lenis.scrollTo(element, { 
-          offset: -80,
-          duration: 1.2, 
-          easing: (t) => 1 - Math.pow(1 - t, 4)
+        window.lenis.scrollTo(element, {
+          offset: -76,
+          duration: 1.0,
+          easing: (t) => 1 - Math.pow(1 - t, 4),
         });
       } else {
-        const y = element.getBoundingClientRect().top + window.scrollY - 80;
+        const y = element.getBoundingClientRect().top + window.scrollY - 76;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     }
   };
 
   return (
-    <>
-      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        <div
-          className={`w-full transition-all duration-300 ${
-            isScrolled || isMobileMenuOpen
-              ? 'bg-[#05050A]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/40 py-3'
-              : 'bg-transparent py-4 sm:py-5'
-          }`}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-            {/* Brand Logo */}
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="group flex items-center gap-2.5 focus:outline-none"
-              aria-label="Vanit Dantani Home"
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200">
+      <div
+        className={`w-full transition-colors duration-300 ${
+          isScrolled || isMobileMenuOpen
+            ? 'bg-[var(--bg-primary)] border-b border-[var(--border-primary)] py-3'
+            : 'bg-[var(--bg-primary)]/95 border-b border-transparent py-3.5 sm:py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3">
+          {/* Editorial Brand Monogram */}
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsMobileMenuOpen(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="group flex items-center gap-2.5 focus:outline-none shrink-0"
+            aria-label="Vanit Dantani Home"
+          >
+            <motion.span
+              whileHover={{ rotate: -4, scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="w-9 h-9 rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border border-[var(--border-primary)] flex items-center justify-center font-bold text-xs tracking-wider group-hover:bg-[var(--btn-primary-hover)] transition-colors"
             >
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-violet-600 flex items-center justify-center font-bold text-white text-sm shadow-[0_0_15px_rgba(59,130,246,0.5)] group-hover:shadow-[0_0_20px_rgba(139,92,246,0.6)] transition-all">
-                VD
+              VD
+            </motion.span>
+            <div className="flex flex-col">
+              <span className="text-base sm:text-lg font-bold tracking-tight font-display text-[var(--text-primary)] flex items-center gap-1.5">
+                Vanit Dantani
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent-coral)]" />
               </span>
-              <div className="flex flex-col">
-                <span className="text-base sm:text-lg font-bold tracking-tight font-display text-white flex items-center gap-1.5">
-                  Vanit Dantani
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                </span>
-                <span className="text-[10px] font-mono text-slate-400 tracking-wider uppercase -mt-0.5 hidden xs:block">
-                  Aspiring AI Engineer
-                </span>
-              </div>
-            </a>
+              <span className="text-[10px] font-mono text-[var(--accent-olive)] tracking-wider uppercase -mt-0.5 hidden sm:block">
+                Aspiring AI Engineer
+              </span>
+            </div>
+          </a>
 
-            {/* Desktop Navigation Links & Action */}
-            <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-              <div className="flex items-center space-x-1 lg:space-x-2 mr-2">
-                {navItems.map((item) => (
+          {/* Desktop Navigation Links, Resume & Day/Night Switcher */}
+          <nav className="hidden md:flex items-center gap-1 lg:gap-1.5" aria-label="Primary navigation">
+            <div className="flex items-center space-x-1 mr-2">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href.replace('#', '');
+                return (
                   <a
                     key={item.name}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className="relative text-xs lg:text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-md hover:bg-white/[0.04] transition-all group"
+                    className={`relative text-xs lg:text-sm font-medium px-3 py-1.5 rounded-lg transition-colors ${
+                      isActive
+                        ? 'text-[var(--text-primary)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                        className="absolute inset-0 bg-[var(--badge-lime-bg)] border border-[var(--badge-lime-border)] rounded-lg -z-10"
+                      />
+                    )}
                     {item.name}
-                    <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-gradient-to-r from-blue-500 to-violet-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200" />
                   </a>
-                ))}
-              </div>
-
-              {/* Highlighted Resume Button */}
-              <a
-                href="/Vanit_Dantani_Resume.pdf"
-                download="Vanit_Dantani_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-medium rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/30 hover:bg-blue-500/20 hover:border-blue-500/50 hover:shadow-[0_0_15px_rgba(59,130,246,0.25)] transition-all ml-1"
-                aria-label="Download Resume"
-              >
-                <FileDown size={14} className="text-blue-400" />
-                <span>Resume</span>
-              </a>
-
-              {/* Theme Toggle Pill */}
-              <button
-                onClick={() => setIsDarkMode(!isDarkMode)}
-                className="relative flex items-center w-14 h-7 rounded-full bg-slate-900 border border-slate-700/60 p-0.5 cursor-pointer transition-all ml-2 hover:border-slate-500"
-                aria-label="Toggle theme"
-              >
-                <div
-                  className={`w-6 h-6 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(59,130,246,0.6)] flex items-center justify-center transition-transform duration-300 ${
-                    isDarkMode ? 'translate-x-0' : 'translate-x-7'
-                  }`}
-                >
-                  {isDarkMode ? (
-                    <Moon size={12} className="text-white" strokeWidth={2.5} />
-                  ) : (
-                    <Sun size={12} className="text-white" strokeWidth={2.5} />
-                  )}
-                </div>
-                <div className="flex justify-between w-full px-1.5 absolute inset-0 items-center pointer-events-none opacity-40">
-                  <Moon size={11} className="text-slate-400" />
-                  <Sun size={11} className="text-slate-400" />
-                </div>
-              </button>
-            </nav>
-
-            {/* Mobile Actions: Theme + Hamburger Button */}
-            <div className="flex md:hidden items-center gap-2">
-              <button
-                onClick={() => setIsDarkMode(!isDarkMode)}
-                className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 text-slate-300 flex items-center justify-center hover:text-white"
-                aria-label="Toggle theme"
-              >
-                {isDarkMode ? <Moon size={17} /> : <Sun size={17} />}
-              </button>
-
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-white hover:bg-white/10 active:scale-95 transition-all"
-                aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-                aria-expanded={isMobileMenuOpen}
-              >
-                {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
+                );
+              })}
             </div>
+
+            {/* Highlighted Resume Pill */}
+            <motion.a
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              href="/Vanit_Dantani_Resume.pdf"
+              download="Vanit_Dantani_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono font-semibold rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:bg-[var(--btn-primary-hover)] transition-colors ml-1"
+              aria-label="Download Resume"
+            >
+              <FileDown size={14} />
+              <span>Resume</span>
+            </motion.a>
+
+            {/* Editorial Day / Night Mode Toggle Pill */}
+            <button
+              onClick={() => setIsNightMode(!isNightMode)}
+              className="relative flex items-center w-16 h-8 rounded-full bg-[var(--bg-surface)] border border-[var(--border-primary)] hover:border-[var(--accent-olive)] p-1 cursor-pointer transition-colors ml-2 shrink-0"
+              aria-label={isNightMode ? 'Switch to Day mode' : 'Switch to Night mode'}
+              title={isNightMode ? 'Day Mode' : 'Night Mode'}
+            >
+              <motion.span
+                layout
+                transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+                className={`w-6 h-6 rounded-full flex items-center justify-center z-10 ${
+                  isNightMode
+                    ? 'ml-auto bg-[#C8E476] text-[#161814]'
+                    : 'mr-auto bg-[#232822] text-[#FFFDF6]'
+                }`}
+              >
+                {isNightMode ? <Moon size={13} strokeWidth={2.3} /> : <Sun size={13} strokeWidth={2.3} />}
+              </motion.span>
+              <span className="absolute inset-0 flex items-center justify-between px-2 pointer-events-none opacity-45">
+                <Sun size={12} className="text-[var(--text-muted)]" />
+                <Moon size={12} className="text-[var(--text-muted)]" />
+              </span>
+            </button>
+          </nav>
+
+          {/* Mobile Actions: Day/Night Toggle + Quick CV + Hamburger */}
+          <div className="flex md:hidden items-center gap-1.5 sm:gap-2">
+            <button
+              onClick={() => setIsNightMode(!isNightMode)}
+              className="w-10 h-10 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-primary)] text-[var(--text-primary)] hover:border-[var(--accent-olive)] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+              aria-label={isNightMode ? 'Switch to Day mode' : 'Switch to Night mode'}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {isNightMode ? (
+                  <motion.span
+                    key="moon"
+                    initial={{ rotate: -60, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 60, opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <Moon size={17} className="text-[#C8E476]" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="sun"
+                    initial={{ rotate: 60, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -60, opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <Sun size={17} className="text-[#EF754C]" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+
+            <a
+              href="/Vanit_Dantani_Resume.pdf"
+              download="Vanit_Dantani_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[var(--badge-lime-bg)] border border-[var(--badge-lime-border)] text-[var(--text-primary)] text-xs font-mono font-semibold flex items-center gap-1 active:scale-95 transition-transform"
+              aria-label="Download Resume"
+            >
+              <FileDown size={14} />
+              <span>CV</span>
+            </a>
+
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-primary)] text-[var(--text-primary)] hover:border-[var(--accent-olive)] active:scale-95 transition-all"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {isMobileMenuOpen ? (
+                  <motion.span
+                    key="close"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <X size={20} />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="menu"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <Menu size={20} />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Slide-Down Glassmorphic Drawer */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden overflow-hidden bg-[#05050A]/95 backdrop-blur-2xl border-b border-white/10 shadow-2xl"
-            >
-              <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col space-y-1">
-                {navItems.map((item, index) => (
+      {/* Mobile Slide-Down Drawer */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden overflow-hidden bg-[var(--bg-surface)] border-b border-[var(--border-primary)]"
+          >
+            <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col space-y-1.5">
+              {navItems.map((item, index) => {
+                const isActive = activeSection === item.href.replace('#', '');
+                return (
                   <motion.a
                     key={item.name}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.04 }}
+                    transition={{ delay: index * 0.035 }}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className="min-h-[46px] flex items-center justify-between px-4 rounded-xl text-slate-200 hover:text-white hover:bg-white/[0.06] active:bg-white/[0.1] text-base font-medium transition-colors"
+                    className={`min-h-[48px] flex items-center justify-between px-4 rounded-xl text-base font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[var(--badge-lime-bg)] text-[var(--text-primary)] border border-[var(--badge-lime-border)]'
+                        : 'text-[var(--text-primary)] hover:bg-[var(--bg-inset)]'
+                    }`}
                   >
-                    <span>{item.name}</span>
-                    <ArrowUpRight size={16} className="text-slate-500" />
+                    <span className="flex items-center gap-2.5">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          isActive ? 'bg-[var(--accent-coral)]' : 'bg-[var(--border-primary)]'
+                        }`}
+                      />
+                      {item.name}
+                    </span>
+                    <ArrowUpRight size={16} className="text-[var(--accent-olive)]" />
                   </motion.a>
-                ))}
+                );
+              })}
 
-                {/* Mobile Drawer Resume CTA Button */}
-                <div className="pt-4 mt-2 border-t border-white/10">
-                  <a
-                    href="/Vanit_Dantani_Resume.pdf"
-                    download="Vanit_Dantani_Resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="min-h-[48px] w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white font-medium text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 active:scale-[0.98] transition-transform"
-                  >
-                    <FileDown size={18} />
-                    <span>Download Full Resume (PDF)</span>
-                  </a>
-                </div>
+              {/* Mobile Drawer Mode & Resume Actions */}
+              <div className="pt-4 mt-2 border-t border-[var(--border-primary)] space-y-2.5">
+                <button
+                  onClick={() => setIsNightMode(!isNightMode)}
+                  className="min-h-[46px] w-full px-4 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-primary)] text-[var(--text-primary)] text-sm font-mono flex items-center justify-between cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    {isNightMode ? (
+                      <>
+                        <Moon size={16} className="text-[#C8E476]" />
+                        <span>Night Mode Active</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sun size={16} className="text-[#EF754C]" />
+                        <span>Day Mode Active</span>
+                      </>
+                    )}
+                  </span>
+                  <span className="text-xs text-[var(--accent-olive)]">
+                    Switch to {isNightMode ? 'Day' : 'Night'}
+                  </span>
+                </button>
+
+                <a
+                  href="/Vanit_Dantani_Resume.pdf"
+                  download="Vanit_Dantani_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="min-h-[48px] w-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] font-medium text-sm rounded-xl flex items-center justify-center gap-2 hover:bg-[var(--btn-primary-hover)] active:scale-[0.98] transition-all"
+                >
+                  <FileDown size={18} />
+                  <span>Download Full Resume (PDF)</span>
+                </a>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
-    </>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

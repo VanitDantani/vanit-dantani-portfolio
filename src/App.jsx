@@ -16,18 +16,16 @@ import CustomCursor from './components/CustomCursor';
 
 function App() {
   useEffect(() => {
-    // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    // Cinematic smooth scrolling via Lenis
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1.1,
+      wheelMultiplier: 1.0,
     });
-    
+
     window.lenis = lenis;
 
     function raf(time) {
@@ -45,7 +43,7 @@ function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#05050A] text-[#F1F5F9] font-sans selection:bg-blue-600 selection:text-white overflow-x-hidden w-full">
+    <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans selection:bg-[#C8E476] selection:text-[#161814] overflow-x-hidden w-full transition-colors duration-300">
       <CustomCursor />
       <Background />
       <Navbar />

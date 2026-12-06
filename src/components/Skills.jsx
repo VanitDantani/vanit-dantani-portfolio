@@ -1,107 +1,125 @@
 import { motion } from 'framer-motion';
-import { Brain, Layers, Database, Sparkles } from 'lucide-react';
+import { Code2, Globe, Brain, Wrench } from 'lucide-react';
 
 const skillsData = [
   {
-    category: 'AI, ML & Data Systems',
-    icon: <Brain className="w-6 h-6 text-blue-400" />,
-    borderColor: 'group-hover:border-blue-500/40',
-    iconBg: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
+    category: 'Programming Languages',
+    subtitle: 'Core logic, scripting & backend fundamentals',
+    icon: <Code2 className="w-5 h-5 text-[var(--text-primary)]" />,
+    iconBg: 'bg-[var(--badge-lime-bg)] border-[var(--badge-lime-border)]',
+    accentBar: 'bg-[var(--accent-lime)]',
+    tagHover: 'hover:bg-[var(--badge-lime-bg)] hover:border-[var(--accent-olive)]',
+    skills: ['Python', 'JavaScript (ES6+)', 'Java', 'PHP', 'SQL'],
+  },
+  {
+    category: 'Web Development',
+    subtitle: 'Responsive UI & server-side APIs',
+    icon: <Globe className="w-5 h-5 text-[var(--text-primary)]" />,
+    iconBg: 'bg-[var(--badge-blue-bg)] border-[var(--badge-blue-border)]',
+    accentBar: 'bg-[var(--accent-blue)]',
+    tagHover: 'hover:bg-[var(--badge-blue-bg)] hover:border-[var(--accent-olive)]',
+    skills: ['HTML5', 'CSS3', 'React.js', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Express.js'],
+  },
+  {
+    category: 'AI & Machine Learning',
+    subtitle: 'Classification models & text similarity',
+    icon: <Brain className="w-5 h-5 text-[var(--text-primary)]" />,
+    iconBg: 'bg-[var(--badge-coral-bg)] border-[var(--badge-coral-border)]',
+    accentBar: 'bg-[var(--accent-coral)]',
+    tagHover: 'hover:bg-[var(--badge-coral-bg)] hover:border-[var(--accent-coral)]',
     skills: [
-      'Python',
       'Scikit-Learn',
-      'LangChain & RAG',
-      'FastAPI',
-      'Vector DB (Chroma)',
       'NLP / TF-IDF',
-      'NumPy & Pandas',
+      'Logistic Regression',
+      'Decision Tree',
+      'Random Forest',
+      'SVM',
     ],
   },
   {
-    category: 'Full-Stack Web Engineering',
-    icon: <Layers className="w-6 h-6 text-indigo-400" />,
-    borderColor: 'group-hover:border-indigo-500/40',
-    iconBg: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400',
-    skills: [
-      'React.js',
-      'Node.js',
-      'Express.js',
-      'JavaScript (ES6+)',
-      'Tailwind CSS',
-      'RESTful APIs',
-      'Bootstrap',
-    ],
-  },
-  {
-    category: 'Databases & Developer Tools',
-    icon: <Database className="w-6 h-6 text-purple-400" />,
-    borderColor: 'group-hover:border-purple-500/40',
-    iconBg: 'bg-purple-500/10 border-purple-500/20 text-purple-400',
-    skills: [
-      'MongoDB',
-      'MySQL',
-      'Git & GitHub',
-      'VS Code & Linux',
-      'Data Structures',
-      'Java & C Basics',
-      'Postman',
-    ],
+    category: 'Databases & Tools',
+    subtitle: 'Data storage, version control & workflow',
+    icon: <Wrench className="w-5 h-5 text-[var(--text-primary)]" />,
+    iconBg: 'bg-[var(--badge-olive-bg)] border-[var(--badge-olive-border)]',
+    accentBar: 'bg-[var(--accent-olive)]',
+    tagHover: 'hover:bg-[var(--badge-olive-bg)] hover:border-[var(--accent-olive)]',
+    skills: ['MongoDB', 'MySQL', 'Git & GitHub', 'VS Code', 'Netlify', 'Postman'],
   },
 ];
 
 export default function Skills() {
   return (
     <section id="skills" className="section-padding bg-transparent">
-      <div className="max-w-6xl mx-auto">
-        
+      <div className="max-w-5xl mx-auto">
+
         {/* Section Header */}
-        <div className="text-center mb-14 md:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono uppercase tracking-wider mb-3">
-            <Sparkles size={12} />
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center mb-10 sm:mb-14 md:mb-16"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-primary)] text-[var(--accent-olive)] text-xs font-mono uppercase tracking-wider mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-coral)]" />
             <span>Core Competencies</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-white">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-[var(--text-primary)]">
             Technical Arsenal
           </h2>
-          <p className="text-sm sm:text-base text-slate-400 mt-3 max-w-xl mx-auto">
-            Tools, languages, and frameworks I leverage to design robust AI solutions and full-stack software.
+          <p className="text-sm sm:text-base text-[var(--text-muted)] mt-3 max-w-xl mx-auto">
+            Well-organized breakdown of the languages, frameworks, ML models, and developer tools I work with.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Skills Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        {/* Organized 2x2 Editorial Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-stretch">
           {skillsData.map((group, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 25 }}
+              key={group.category}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.8, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className={`bento-card p-6 sm:p-8 bg-[#0B0C16] border border-white/[0.08] ${group.borderColor} relative overflow-hidden flex flex-col justify-between h-full shadow-xl group transition-all duration-300`}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -3 }}
+              className="bento-card flex flex-col justify-between h-full group"
             >
-              {/* Background Glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              <div className={`h-1.5 w-full opacity-85 ${group.accentBar}`} />
 
-              <div className="relative z-10 flex-1 flex flex-col">
-                {/* Category Icon */}
-                <div className={`w-12 h-12 rounded-xl border flex items-center justify-center mb-6 shadow-inner ${group.iconBg} group-hover:scale-110 transition-transform duration-300`}>
-                  {group.icon}
+              <div className="p-5 sm:p-6 md:p-7 flex-1 flex flex-col">
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center shrink-0 ${group.iconBg}`}>
+                      {group.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] font-display leading-snug">
+                        {group.category}
+                      </h3>
+                      <p className="text-[11px] sm:text-xs text-[var(--text-muted)] font-sans mt-0.5 truncate">
+                        {group.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="font-mono text-[11px] text-[var(--accent-olive)] bg-[var(--bg-inset)] border border-[var(--border-primary)] px-2 py-0.5 rounded-md shrink-0">
+                    {String(group.skills.length).padStart(2, '0')}
+                  </span>
                 </div>
 
-                {/* Category Title */}
-                <h3 className="text-lg sm:text-xl font-bold text-white mb-6 font-display group-hover:text-blue-400 transition-colors">
-                  {group.category}
-                </h3>
-
-                {/* Skill Pills */}
-                <div className="flex flex-wrap gap-2 mt-auto">
+                <div className="flex flex-wrap gap-2 mt-auto pt-3 border-t border-[var(--border-primary)]">
                   {group.skills.map((skill, sIndex) => (
-                    <span
-                      key={sIndex}
-                      className="px-3 py-1.5 bg-white/[0.04] border border-white/[0.08] hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-white rounded-lg text-xs font-mono text-slate-300 transition-all cursor-default"
+                    <motion.span
+                      key={skill}
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.25, delay: 0.04 * sIndex }}
+                      whileHover={{ y: -1.5 }}
+                      className={`px-3 py-1.5 bg-[var(--bg-inset)] border border-[var(--border-primary)] rounded-lg text-[11px] sm:text-xs font-mono text-[var(--text-primary)] transition-colors cursor-default ${group.tagHover}`}
                     >
                       {skill}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </div>
